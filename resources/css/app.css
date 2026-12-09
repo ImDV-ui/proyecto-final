@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+@theme {
+    --font-sans: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    --color-paper: #F9F8F6;
+    --color-paper-subtle: #F2EFEB;
+    --color-paper-card: #FFFFFF;
+    --color-ink: #171614;
+    --color-ink-muted: #6B6862;
+    --color-rust: #D9531E;
+    --color-rust-hover: #BF4413;
+    --color-rust-subtle: #FDF1EA;
+    --color-line: #E2DDD6;
+    --color-line-dark: #171614;
+}
+
+@layer base {
+    body {
+        background-color: var(--color-paper);
+        color: var(--color-ink);
+        font-family: var(--font-sans);
+        text-rendering: optimizeLegibility;
+        -webkit-font-smoothing: antialiased;
+    }
+
+    /* Precision hairline borders and rules */
+    hr {
+        border-color: var(--color-line);
+    }
+
+    code, kbd, samp, pre, .font-mono {
+        font-family: var(--font-mono);
+    }
+}
+
+/* Industrial Workshop Aesthetics */
+@layer utilities {
+    .border-hairline {
+        border-width: 1px;
+        border-color: var(--color-line);
+    }
+
+    .border-technical {
+        border-width: 1px;
+        border-color: #171614;
+    }
+
+    .card-editorial {
+        background-color: #FFFFFF;
+        border: 1px solid var(--color-line);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card-editorial:hover {
+        border-color: var(--color-ink);
+        box-shadow: 0 4px 16px -2px rgba(23, 22, 20, 0.08);
+    }
+
+    .badge-technical {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.2rem 0.5rem;
+        font-size: 0.6875rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-family: var(--font-mono);
+        border: 1px solid var(--color-line);
+        background-color: var(--color-paper-subtle);
+        color: var(--color-ink);
+    }
+
+    .badge-rust {
+        background-color: var(--color-rust-subtle);
+        border-color: rgba(217, 83, 30, 0.3);
+        color: var(--color-rust);
+    }
+
+    .btn-rust {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background-color: var(--color-rust);
+        color: #FFFFFF;
+        font-weight: 600;
+        font-size: 0.875rem;
+        padding: 0.75rem 1.5rem;
+        border: 1px solid var(--color-rust);
+        transition: all 0.15s ease;
+    }
+
+    .btn-rust:hover {
+        background-color: var(--color-rust-hover);
+        border-color: var(--color-rust-hover);
+        transform: translateY(-1px);
+    }
+
+    .btn-outline-technical {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        background-color: transparent;
+        color: var(--color-ink);
+        font-weight: 600;
+        font-size: 0.875rem;
+        padding: 0.75rem 1.5rem;
+        border: 1px solid var(--color-ink);
+        transition: all 0.15s ease;
+    }
+
+    .btn-outline-technical:hover {
+        background-color: var(--color-ink);
+        color: #FFFFFF;
+    }
+
+    /* Blueprint / millimeter paper subtle pattern */
+    .blueprint-grid {
+        background-size: 24px 24px;
+        background-image: 
+            linear-gradient(to right, rgba(23, 22, 20, 0.04) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(23, 22, 20, 0.04) 1px, transparent 1px);
+    }
+
+    .blueprint-grid-dense {
+        background-size: 12px 12px;
+        background-image: 
+            linear-gradient(to right, rgba(23, 22, 20, 0.04) 1px, transparent 1px),
+            linear-gradient(to bottom, rgba(23, 22, 20, 0.04) 1px, transparent 1px);
+    }
+}
+
+/* Subtle editorial scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #F2EFEB;
+}
+::-webkit-scrollbar-thumb {
+    background: #C7C2BA;
+    border-radius: 0px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #A09A90;
+}
